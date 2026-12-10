@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=description content="Restaurant operations leader who builds the software operations run on. Demand forecasting validated at 92.1 percent daily accuracy over a 44-week rolling-origin backtest, and the agentic tooling behind it."><meta property="og:type" content="website"><meta property="og:site_name" content="Peter J. Wyatt"><meta property="og:title" content="Peter J. Wyatt"><meta property="og:description" content="Restaurant operations leader who builds the software operations run on. Demand forecasting validated at 92.1 percent daily accuracy over a 44-week rolling-origin backtest, and the agentic tooling behind it."><meta property="og:url" content="https://peterjwyatt.com/"><meta property="og:image" content="https://peterjwyatt.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Peter J. Wyatt, restaurant operations and the software operations run on"><meta name="twitter:card" content="summary_large_image"><title>Peter J. Wyatt</title><style>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=description content="Restaurant operations leader who builds the software operations run on. Demand forecasting measured at 93.7 and 95.2 percent daily accuracy across two restaurants on held-out weeks, and the agentic tooling behind it."><meta property="og:type" content="website"><meta property="og:site_name" content="Peter J. Wyatt"><meta property="og:title" content="Peter J. Wyatt"><meta property="og:description" content="Restaurant operations leader who builds the software operations run on. Demand forecasting measured at 93.7 and 95.2 percent daily accuracy across two restaurants on held-out weeks, and the agentic tooling behind it."><meta property="og:url" content="https://peterjwyatt.com/"><meta property="og:image" content="https://peterjwyatt.com/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Peter J. Wyatt, restaurant operations and the software operations run on"><meta name="twitter:card" content="summary_large_image"><title>Peter J. Wyatt</title><style>
 @font-face{font-family:Archivo;src:url(assets/archivo.woff2)format('woff2');
 font-weight:400 700;font-display:swap;font-style:normal}
 :root{
@@ -106,6 +106,9 @@ border-radius:2px;overflow:hidden;min-width:70px}
 .reach .addr{font-size:clamp(19px,2.8vw,25px);font-weight:600;letter-spacing:-.015em;
 display:inline-block;margin:4px 0 6px}
 .reach p{color:var(--slate);font-size:15.5px}
+.reach .elsewhere{margin:14px 0 0;font-size:15.5px}
+.reach .elsewhere a{font-weight:600}
+.reach .elsewhere .sep{color:var(--rule);padding:0 10px}
 
 .kicker{font-size:14px;color:var(--slate);font-weight:600;margin:0 0 10px}
 
@@ -120,7 +123,7 @@ display:inline-block;margin:4px 0 6px}
 <p>I run restaurant operations and I build the software that runs them,
 and I hold both halves to the same standard: a number ships only if it
 survives being attacked.</p>
-<figure class=artifact><p class=what>Forecast error by granularity</p><p class=how>44-week rolling-origin backtest, scored against a seasonal-naive baseline. Lower is better.</p><dl class=grain><dt>Daily total</dt><dd><span class=track><span class=fill style="--w:39.5%"></span></span><span class=num><b>7.9%</b> error, <span class=acc>92.1% accurate</span></span></dd><dt>Daypart</dt><dd><span class=track><span class=fill style="--w:67.0%"></span></span><span class=num><b>13.4%</b> error, <span class=acc>86.6% accurate</span></span></dd><dt>Hourly</dt><dd><span class=track><span class=fill style="--w:92.5%"></span></span><span class=num><b>18.5%</b> error, <span class=acc>81.5% accurate</span></span></dd></dl><p class=reads>The finer the slice, the worse it gets. That is the honest shape of the result, and the case study explains why a better hourly number is not physically available.</p></figure>
+<figure class=artifact><p class=what>Forecast error by granularity</p><p class=how>83-week rolling-origin backtest at the first restaurant, scored against a seasonal-naive baseline. Measured August 2026. Lower is better.</p><dl class=grain><dt>Daily total</dt><dd><span class=track><span class=fill style="--w:31.3%"></span></span><span class=num><b>6.26%</b> error, <span class=acc>93.74% accurate</span></span></dd><dt>Daypart</dt><dd><span class=track><span class=fill style="--w:46.5%"></span></span><span class=num><b>9.3%</b> error, <span class=acc>90.7% accurate</span></span></dd><dt>Hourly</dt><dd><span class=track><span class=fill style="--w:71.3%"></span></span><span class=num><b>14.26%</b> error, <span class=acc>85.74% accurate</span></span></dd></dl><p class=reads>The finer the slice, the worse it gets. That is the honest shape of the result, and the case study explains why a better hourly number is not physically available.</p></figure>
 <p>Five years in a multi-unit quick-service restaurant group taught me
 where operational systems break, because I was the person they broke on.
 The work below is what I built from the other side of that, and how I
@@ -128,14 +131,15 @@ validated it.</p>
 <h2
 id="forecasting-restaurant-demand-and-proving-the-number-honestly">Forecasting
 restaurant demand, and proving the number honestly</h2>
-<p>A demand forecasting engine that hits 92.1 percent daily accuracy,
-validated by rolling-origin backtesting across 44 weeks of real hourly
-sales rather than by a shuffled cross-validation that would have leaked
-the future into the training set. Covers how it is scored against a
-seasonal-naive baseline, why the hourly number is lower than the daily
-one and why a higher hourly number is not physically available, and
-where forecasts genuinely fail: holidays, local events, promotions, and
-a weather signal I tested and could not make help.</p>
+<p>A demand forecasting engine measured at 93.7 and 95.2 percent daily
+accuracy at two restaurants, scored by rolling-origin backtesting on 83
+and 26 weeks of held-out hourly sales rather than by a shuffled
+cross-validation that would have leaked the future into the training
+set. Covers how it is scored against a seasonal-naive baseline, why the
+hourly number is lower than the daily one and why a higher hourly number
+is not physically available, and where forecasts genuinely fail:
+holidays, local events, promotions, and a weather signal I tested and
+could not make help.</p>
 <p><a href="forecasting.html">Read the forecasting case study</a></p>
 <h2 id="what-the-second-restaurant-broke">What the second restaurant
 broke</h2>
@@ -170,4 +174,4 @@ study</a></p>
 <p>Operations leader and builder, with a standing interest in what
 happens when a system is allowed to speak on your behalf.</p>
 <p><a href="about.html">More about me</a></p>
-<section class=reach><h2>Get in touch</h2><a class=addr href="mailto:peter@thewyattclan.com">peter@thewyattclan.com</a><p>Direct email is the fastest way to reach me. I answer every one.</p></section></div></main><div class=foot><div class=wrap>Restaurant operations leader who builds the software operations run on</div></div></body></html>
+<section class=reach><h2>Get in touch</h2><a class=addr href="mailto:peter@thewyattclan.com">peter@thewyattclan.com</a><p>Direct email is the fastest way to reach me. I answer every one.</p><p class=elsewhere><a href="Peter_Wyatt_CV.pdf">Download CV (PDF)</a><span class=sep>/</span><a href="https://www.linkedin.com/in/peterjwyatt">LinkedIn</a></p></section></div></main><div class=foot><div class=wrap>Restaurant operations leader who builds the software operations run on</div></div></body></html>
