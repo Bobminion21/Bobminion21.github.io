@@ -203,19 +203,25 @@ conflating the two makes the system quit on sites that would have worked
 fine.</p>
 <h2 id="an-8-gb-ceiling-as-a-design-constraint">An 8 GB ceiling as a
 design constraint</h2>
-<p>Separately I run a 4,194-line agentic assistant as a chat bot over
-local models: nine tools, including web search, file operations and
-command execution, behind a structured tool-call protocol that supports
-multi-step reasoning chains and caps out at five iterations per turn. It
-switches between 3B, 7B and 14B parameter models based on available
-RAM.</p>
+<p>Separately I run my own operating layer for an AI coding agent: 22
+custom skills that package procedures and carry their own
+lessons-learned sections, 11 purpose-built subagents, about 30 lifecycle
+hooks across four events, and 13 completion gates that refuse to let the
+agent end a turn when its output breaks a rule. Behind it sits a
+long-term memory of more than 600 files under version control, with a
+written conflict policy and a lint check at every session start. A
+nightly benchmark scores adherence, and it showed written rules decaying
+while the gates held, which is why the rules that matter now live in
+code. The design is model-agnostic: the skills are plain text, the gates
+are shell scripts and the memory is files.</p>
 <p>That switch is not a flourish. All of this runs on an 8 GB laptop
 that is routinely several gigabytes into swap, and a ceiling that low
 stops being an annoyance and becomes architecture. The forecasting
 engine in my other project has zero runtime dependencies and is a pure
-function. The assistant picks a model that fits instead of the model it
-would prefer. Nothing runs parallel builds. Working inside a ceiling
-taught me more about system design than headroom would have.</p>
+function. The agent layer caps how many helper agents run at once,
+because fan-out here is a memory decision. Nothing runs parallel builds.
+Working inside a ceiling taught me more about system design than
+headroom would have.</p>
 <h2 id="llm-failure-modes-i-have-actually-hit">LLM failure modes I have
 actually hit</h2>
 <p><strong>Hallucination.</strong> Fabricated employers, tools and
